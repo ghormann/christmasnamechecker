@@ -254,6 +254,34 @@ function updateWarnings(warnings) {
   $("#fppd_warnings").html(html);
 }
 
+// Fill a vote dropdown from vote-now items, sorted by label. Only rebuilds
+// when the list itself changes, so the periodic refresh does not reset the
+// user's pick (or close the dropdown) while they are choosing.
+var voteOptionKeys = {};
+function updateVoteSelect(selector, items, labelKey) {
+  var opts = (items || [])
+    .map(function (item) {
+      return { id: String(item.id), label: String(item[labelKey] || item.id) };
+    })
+    .sort(function (a, b) {
+      return a.label.localeCompare(b.label, undefined, { sensitivity: "base" });
+    });
+  var key = JSON.stringify(opts);
+  if (voteOptionKeys[selector] === key) return;
+  voteOptionKeys[selector] = key;
+
+  var select = $(selector);
+  var current = select.val();
+  var html = [];
+  opts.forEach(function (o) {
+    html.push('<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.label) + "</option>");
+  });
+  select.html(html.join(""));
+  if (current && opts.some(function (o) { return o.id === current; })) {
+    select.val(current);
+  }
+}
+
 function refreshDebug(data) {
   var last_name = Math.round(
     (Date.now() - new Date(data.model.health.lastnamePlay)) / 60000
@@ -385,6 +413,8 @@ function refreshData() {
     .done(function (data) {
       refreshDebug(data);
       refreshSong(data.model.current);
+      updateVoteSelect("#voteSong", data.model.songs, "title");
+      updateVoteSelect("#voteSnowman", data.model.snowmenQueue, "name");
     })
     .fail(function () {
       $("#current-api-status").html("Last query to vote-now failed");
