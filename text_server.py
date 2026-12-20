@@ -341,6 +341,37 @@ def set_admin_song():
     return redirect("/static/index.html")
 
 
+ADMIN_MAX_VOTES = 100
+
+
+def _vote_args():
+    """Parse id/count query args for the admin vote routes; None if invalid."""
+    try:
+        target = int(request.args.get('id', ''))
+        count = int(request.args.get('count', ''))
+    except ValueError:
+        return None
+    if target < 0 or count < 1:
+        return None
+    return target, min(count, ADMIN_MAX_VOTES)
+
+
+@app.route("/addSongVotes", methods=['GET'])
+def add_song_votes():
+    args = _vote_args()
+    if args:
+        mqtt.publishAdminSongVotes(*args)
+    return redirect("/static/index.html")
+
+
+@app.route("/addSnowmanVotes", methods=['GET'])
+def add_snowman_votes():
+    args = _vote_args()
+    if args:
+        mqtt.publishAdminSnowmanVotes(*args)
+    return redirect("/static/index.html")
+
+
 @app.route("/setNameGen", methods=['GET'])
 def set_name_gen():
     mqtt.publishNameAction("GENERATE")

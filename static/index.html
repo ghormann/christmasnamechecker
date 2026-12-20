@@ -291,6 +291,27 @@
               </select></div>
               <div><input type="submit" value="Submit" /></div>
             </form>
+          <br><br>
+          <h1>Add Song Votes</h1>
+          <div class="container">
+            <form method="GET" action="/addSongVotes">
+              <div>Song: <select id="voteSong" name="id">
+                <option value="">loading...</option>
+              </select></div>
+              <div>Votes: <input type="number" name="count" value="50" min="1" max="100" /></div>
+              <div><input type="submit" value="Add Votes" /></div>
+            </form>
+          </div>
+          <h1>Snowman Vote</h1>
+          <div class="container">
+            <form method="GET" action="/addSnowmanVotes">
+              <div>Snowman: <select id="voteSnowman" name="id">
+                <option value="">loading...</option>
+              </select></div>
+              <div>Votes: <input type="number" name="count" value="1" min="1" max="100" /></div>
+              <div><input type="submit" value="Vote" /></div>
+            </form>
+          </div>
 
         <!-- Last Tab-->
         </div>
@@ -315,7 +336,7 @@
       crossorigin="anonymous"
     ></script>
 
-    <script src="admin.js?v=28"></script>
+    <script src="admin.js?v=30"></script>
 
     <script type="text/javascript">
       $(document).ready(function() {

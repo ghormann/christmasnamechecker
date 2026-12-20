@@ -57,6 +57,14 @@ class MQTTClient:
     def publishClockDebug(self, val):
         self.client.publish("/christmas/clock/setDebug", val, 2)
 
+    def publishAdminSongVotes(self, song_id, count):
+        msg = json.dumps({"id": song_id, "count": count})
+        self.client.publish("/christmas/vote/admin/addVotes", msg, 2)
+
+    def publishAdminSnowmanVotes(self, snowman_id, count):
+        msg = json.dumps({"id": snowman_id, "count": count})
+        self.client.publish("/christmas/vote/admin/addSnowmanVotes", msg, 2)
+
     def publishShortShow(self, val):
         self.client.publish("/christmas/vote/setShortList", val, 2)
 
